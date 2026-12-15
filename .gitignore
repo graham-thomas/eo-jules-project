@@ -1,0 +1,9 @@
+# Compiled Fortran executables
+fortran/bin/
+
+# Generated scientific outputs
+fortran/outputs/
+
+# Fortran object and compiled module files
+*.o
+*.mod
