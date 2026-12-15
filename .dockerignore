@@ -1,0 +1,15 @@
+# Git repository metadata
+.git/
+
+# Compiled Fortran files
+fortran/bin/
+**/*.o
+**/*.mod
+
+# Generated scientific outputs
+fortran/outputs/
+jules/outputs/
+earth-observation/outputs/
+
+# macOS filesystem metadata
+**/.DS_Store
