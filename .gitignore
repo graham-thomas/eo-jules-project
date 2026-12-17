@@ -7,3 +7,25 @@ fortran/outputs/
 # Fortran object and compiled module files
 *.o
 *.mod
+
+# JULES generated outputs
+jules/outputs/
+*.nc
+*.log
+
+# Earth Observation data and outputs
+earth-observation/data/
+earth-observation/outputs/
+
+# Python and Jupyter
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+
+# macOS
+.DS_Store

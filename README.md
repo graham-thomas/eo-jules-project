@@ -2,7 +2,12 @@
 
 A scientific computing project exploring terrestrial carbon cycling, land surface modelling and Earth Observation through Fortran, Python and reproducible computational workflows.
 
-Development commenced on 15 December 2026.
+## Key achievements
+- Developed and analytically validated a temperature-dependent soil carbon model in Fortran, achieving final-time relative errors below 0.1% across four temperature scenarios.
+- Established and verified scientific computing environments across x86-64 and ARM64 architectures.
+- Compiled JULES v8.2 and executed annual standalone land surface simulations.
+- Analysed multidimensional NetCDF outputs using Python and xarray.
+- Investigated negligible simulated vegetation productivity and identified a candidate dimensional metadata inconsistency in the JULES Fortran source code.
 
 ## Project objectives
 
