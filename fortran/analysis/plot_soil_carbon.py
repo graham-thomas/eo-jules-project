@@ -26,6 +26,15 @@ for temperature, group in df.groupby("temperature"):
         label=label
     )
 
+    # Overlay the analytical solution; matching colours identify scenarios.
+    axes[0].plot(
+        group["time"],
+        group["carbon_analytical"],
+        color=axes[0].lines[-1].get_color(),
+        linestyle="--",
+        linewidth=1.0
+    )
+
     # Plot relative numerical error
     axes[1].plot(
         group["time"],
@@ -36,8 +45,10 @@ for temperature, group in df.groupby("temperature"):
 # Configure carbon stock panel
 axes[0].set_title("Soil carbon dynamics")
 axes[0].set_xlabel("Simulation time (years)")
-axes[0].set_ylabel("Soil carbon (g C/m²)")
-axes[0].legend(title="Temperature")
+axes[0].set_ylabel("Soil carbon stock (illustrative units)")
+axes[0].legend(title="Temperature", loc="best")
+axes[0].text(0.02, 0.02, "Solid: Euler; dashed: analytical",
+             transform=axes[0].transAxes, fontsize=9)
 
 # Configure numerical error panel
 axes[1].set_title("Numerical accuracy")
@@ -48,7 +59,7 @@ axes[1].axhline(
     y=0.1,
     linestyle="--",
     color="grey",
-    label="Error tolerance"
+    label="Final-time tolerance"
 )
 
 axes[1].legend()

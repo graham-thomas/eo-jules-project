@@ -58,7 +58,8 @@ JULES compilation and execution have been undertaken on the native x86_64 Linux 
 | `fortran/outputs/` | Generated numerical simulation outputs |
 | `jules/notebooks/` | JULES output analysis and diagnostic investigation |
 | `earth-observation/` | Planned satellite data acquisition and geospatial analysis |
-| `docs/` | Technical documentation and development notes |
+| `docs/figures/` | Selected scientific figures for documentation |
+| `environment.yml` | Conda specification for Python analysis |
 | `Dockerfile` | Reproducible Ubuntu compilation environment |
 | `run_container.sh` | Docker development container launcher |
 
@@ -192,6 +193,10 @@ The results demonstrate the influence of temperature-dependent decomposition on 
 
 Numerical and analytical trajectories, together with integration errors, were subsequently visualised using Python.
 
+![Soil carbon trajectories and relative numerical errors across four temperature scenarios](docs/figures/soil_carbon_simulation.png)
+
+*Solid and dashed curves show the Euler and analytical solutions, respectively (these nearly overlap). The 0.1% criterion applies to the final time step; intermediate errors can exceed this threshold. The documentation figure was generated from an independent Python replay of the Fortran update equations, checked against all four recorded final carbon stocks.*
+
 ### Compile and execute the model
 
 From the project root:
@@ -222,6 +227,14 @@ The output contains:
 - Relative numerical error (%)
 
 The source code is available at [`fortran/src/soil_carbon.f90`](fortran/src/soil_carbon.f90).
+
+To regenerate the figure directly from the Fortran CSV output, activate the Python environment below and run from the project root:
+
+```bash
+MPLBACKEND=Agg python fortran/analysis/plot_soil_carbon.py
+```
+
+The generated figure is saved to `fortran/outputs/soil_carbon_simulation.png`.
 
 ### Verify the NetCDF Fortran interface
 
@@ -298,6 +311,15 @@ The notebook documents:
 The notebook retains its analytical outputs and figures for inspection without requiring immediate access to the underlying NetCDF files.
 
 ### Reproducing the notebook analysis
+
+Create the Python analysis environment from the project root:
+
+```bash
+conda env create -f environment.yml
+conda activate eo-jules
+```
+
+If an `eo-jules` environment already exists, use `conda env update -f environment.yml` instead of creating another one. This is a portable dependency specification, not a platform-specific lockfile. The Fortran build and JULES installation remain separate.
 
 Re-execution of the notebook requires:
 
@@ -467,6 +489,10 @@ The simplified soil carbon model uses illustrative parameters and is not intende
 The current JULES simulations demonstrate successful compilation, execution and scientific diagnostic investigation, but are not presented as validated representations of the Loobos carbon cycle.
 
 The cause of negligible simulated gross primary productivity remains unresolved. The proposed APAR metadata correction requires further testing.
+
+## Licence and attribution
+
+Original project code is released under the [MIT Licence](LICENSE). The JULES source-code excerpts in this README are attributed to the Met Office (Crown Copyright) and remain subject to the upstream [BSD 3-Clause Licence](docs/JULES-LICENCE.txt). The underlying JULES software and Loobos input data are not distributed with this project; third-party software and datasets remain subject to their own terms.
 
 ## Resources
 

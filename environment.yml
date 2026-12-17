@@ -1,0 +1,14 @@
+name: eo-jules
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  - numpy
+  - pandas
+  - xarray
+  - matplotlib
+  - netcdf4
+  - cftime
+  - jupyter
+  - ipykernel
